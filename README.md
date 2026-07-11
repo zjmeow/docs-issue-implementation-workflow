@@ -1,5 +1,7 @@
 # Docs Issue Implementation Workflow
 
+English | [简体中文](README.zh_CN.md)
+
 A Codex plugin that packages five composable skills for a reviewed, local-first development workflow:
 
 1. challenge a plan against repository language and documented decisions;
