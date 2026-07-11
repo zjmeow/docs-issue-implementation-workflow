@@ -1,0 +1,23 @@
+{
+  "name": "docs-issue-implementation-workflow",
+  "version": "0.1.0",
+  "description": "Reviewed docs-to-issues workflow with isolated TDD implementation and independent review",
+  "author": {
+    "name": "zjmeow",
+    "url": "https://github.com/zjmeow"
+  },
+  "homepage": "https://github.com/zjmeow/docs-issue-implementation-workflow",
+  "repository": "https://github.com/zjmeow/docs-issue-implementation-workflow",
+  "license": "MIT",
+  "keywords": ["codex", "workflow", "tdd", "issue-planning", "code-review"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Docs to Issue Implementation",
+    "shortDescription": "Plan, review, and implement local issues with isolated agents.",
+    "longDescription": "Turn a discussed requirement into domain-aware documentation, reviewed local AFK issues, isolated TDD implementation, sequential independent reviews, issue commits, and a final batch audit. Planning remains under an explicit human review and commit gate.",
+    "developerName": "zjmeow",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write"],
+    "defaultPrompt": "Use $grill-with-docs to challenge this plan against the repository domain model before turning it into local issues."
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Issue Implementation"
+  short_description: "Audit one issue against its spec and repository standards"
+  default_prompt: "Use $review-issue-implementation to independently review this issue-scoped implementation."

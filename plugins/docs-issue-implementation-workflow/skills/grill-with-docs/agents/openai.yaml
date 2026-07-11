@@ -1,0 +1,4 @@
+interface:
+  display_name: "Grill Plan with Docs"
+  short_description: "Stress-test plans against domain language and decisions"
+  default_prompt: "Use $grill-with-docs to challenge this plan against the repository domain model and update documentation as decisions resolve."

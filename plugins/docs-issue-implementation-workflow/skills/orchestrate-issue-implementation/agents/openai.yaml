@@ -1,0 +1,4 @@
+interface:
+  display_name: "Orchestrate Issue Implementation"
+  short_description: "Run clean READY batches with isolated TDD and reviews"
+  default_prompt: "Use $orchestrate-issue-implementation to implement the committed READY AFK issues with context-isolated TDD and sequential independent review."

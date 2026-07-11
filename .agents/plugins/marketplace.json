@@ -1,0 +1,20 @@
+{
+  "name": "docs-issue-implementation-workflow",
+  "interface": {
+    "displayName": "Docs Issue Implementation Workflow"
+  },
+  "plugins": [
+    {
+      "name": "docs-issue-implementation-workflow",
+      "source": {
+        "source": "local",
+        "path": "./plugins/docs-issue-implementation-workflow"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

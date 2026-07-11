@@ -1,0 +1,4 @@
+interface:
+  display_name: "To Local Issues"
+  short_description: "Create reviewed local issue documents for orchestration"
+  default_prompt: "Use $to-issues to turn this plan into a reviewed local issue document with an exact orchestration command."
