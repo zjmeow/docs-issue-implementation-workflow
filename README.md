@@ -11,6 +11,52 @@ A Codex plugin that packages five composable skills for a reviewed, local-first 
 
 There is deliberately no one-shot wrapper skill. The human review and commit between planning and implementation is a required workflow boundary.
 
+The workflow is designed for changes that are important enough to need explicit planning and review, but structured enough to execute as an ordered AFK batch. It turns a conversation into a durable chain of repository-local artifacts: domain language, decisions, implementation-ready issues, tests, review evidence, and traceable commits.
+
+## Why this workflow works
+
+- **Decisions are resolved before code is written.** `grill-with-docs` checks terminology and assumptions against the repository instead of letting implementation agents guess what the product means.
+- **Issues become executable contracts.** `to-issues` produces self-contained vertical slices with objective acceptance criteria, dependencies, non-goals, and explicit AFK/HITL boundaries.
+- **Humans keep control of intent.** The planning review and commit gate gives the user a clear place to correct scope before unattended implementation begins.
+- **Operator and tooling overhead stay low.** The user invokes only three top-level skills; TDD and review are delegated automatically. Planning artifacts remain local Markdown and Git, with no required external issue tracker or project setup.
+- **TDD provides causal evidence.** RED → GREEN cycles show that a test can detect the missing behavior before the production change makes it pass.
+- **Independent reviewers reduce confirmation bias.** Fresh reviewers receive raw scope contracts and do not inherit the implementer's reasoning or each other's conclusions.
+- **Every change remains traceable.** READY issue documents, issue-specific commits, identity trailers, verification commands, and review reports preserve the path from intent to code.
+- **Failures are recoverable.** Clean-worktree gates, immutable commit boundaries, cumulative reviews, and explicit BLOCKED handling make interrupted or repaired runs easier to resume safely.
+- **Long-running work stays bounded.** Issues execute sequentially in a shared worktree, while HITL checkpoints stop the batch exactly where human judgment is required.
+
+## When to use it
+
+This workflow is a good fit for domain-sensitive changes, multi-issue features, refactors with observable behavior, and implementation batches that may run unattended after approval. For a trivial edit with no meaningful product decision, a normal test-and-review loop may be sufficient.
+
+## Only three skills require manual invocation
+
+Although the plugin packages five skills, the user-facing workflow has only three commands:
+
+1. invoke `$grill-with-docs` to resolve the requirement;
+2. invoke `$to-issues` to create the reviewed local issue document;
+3. after reviewing and committing the planning artifacts, invoke the exact `$orchestrate-issue-implementation` command emitted by `to-issues`.
+
+The orchestrator invokes `$tdd` and `$review-issue-implementation` for implementers and reviewers. The user does not need to coordinate those internal roles manually.
+
+## Flow at a glance
+
+```mermaid
+flowchart TD
+    A["Discuss a requirement"] --> B["$grill-with-docs"]
+    B --> C["$to-issues"]
+    C --> D{"Human reviews and commits planning"}
+    D --> E["$orchestrate-issue-implementation"]
+    E --> F["Fresh TDD implementer"]
+    F --> G["Reviewer A"]
+    G --> H["Reviewer B"]
+    H -->|Changes requested| F
+    H -->|Approved| I["Issue commit"]
+    I --> J{"More AFK issues?"}
+    J -->|Yes| E
+    J -->|No| K["Batch verification and reviewers"]
+```
+
 ## Included skills
 
 | Skill | Responsibility |

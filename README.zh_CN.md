@@ -11,6 +11,52 @@
 
 插件刻意不提供一键执行的包装 skill。规划和实现之间的人工审核与提交是必须保留的工作流边界。
 
+这套流程适合那些重要到需要明确规划和审查、同时又足够结构化，可以作为有序 AFK 批次执行的变更。它把一次对话转换为一条持久、保存在仓库本地的证据链：领域语言、关键决策、可直接实现的 issue、测试、审查证据和可追踪的提交。
+
+## 这套流程的优点
+
+- **先解决决策，再编写代码。** `grill-with-docs` 会对照仓库检查术语和假设，避免实现 agent 猜测产品含义。
+- **Issue 是可执行的实现合同。** `to-issues` 生成自包含的垂直切片，明确客观验收条件、依赖、非目标以及 AFK/HITL 边界。
+- **人工始终控制需求意图。** 规划审核与提交门禁为用户提供了清晰的纠偏位置，确认范围后才进入无人值守实现。
+- **操作和工具负担很小。** 用户只需要触发三个顶层 skill；TDD 和 review 会被自动委派。规划产物只是本地 Markdown 和 Git，不强制依赖外部 issue tracker 或额外项目配置。
+- **TDD 提供因果证据。** RED → GREEN 循环证明测试在生产代码变更前能够检测缺失行为，而不是新增后天然通过。
+- **独立 reviewer 减少确认偏差。** 全新的 reviewer 只接收原始 scope contract，不继承 implementer 的推理，也看不到另一个 reviewer 的结论。
+- **每个变更都可以追溯。** READY issue 文档、逐 issue 提交、身份 trailers、验证命令和 review 报告共同保留从意图到代码的完整路径。
+- **失败后可以安全恢复。** 干净工作树门禁、不可变 commit 边界、累计复审和明确的 BLOCKED 处理，使中断或修复后的任务更容易安全恢复。
+- **长时间运行仍然边界清晰。** Issue 在共享工作树中按顺序执行；遇到 HITL checkpoint 时，批次会精确停在需要人工判断的位置。
+
+## 适用场景
+
+这套流程适合领域含义敏感的变更、多 issue 功能、具有可观察行为的重构，以及批准后可能长时间无人值守运行的实现批次。对于没有实质产品决策的简单修改，常规测试和 review 流程通常已经足够。
+
+## 人工只需要触发三个 skill
+
+虽然插件打包了五个 skill，但面向用户的工作流只有三次调用：
+
+1. 调用 `$grill-with-docs` 明确需求；
+2. 调用 `$to-issues` 生成经过审查的本地 issue 文档；
+3. 人工审核并提交规划产物后，调用 `to-issues` 输出的精确 `$orchestrate-issue-implementation` 命令。
+
+Orchestrator 会为 implementer 和 reviewer 自动调用 `$tdd` 与 `$review-issue-implementation`，用户不需要手工协调这些内部角色。
+
+## 流程概览
+
+```mermaid
+flowchart TD
+    A["讨论需求"] --> B["$grill-with-docs"]
+    B --> C["$to-issues"]
+    C --> D{"人工审核并提交规划"}
+    D --> E["$orchestrate-issue-implementation"]
+    E --> F["全新的 TDD implementer"]
+    F --> G["Reviewer A"]
+    G --> H["Reviewer B"]
+    H -->|要求修改| F
+    H -->|批准| I["Issue 提交"]
+    I --> J{"还有 AFK issue?"}
+    J -->|是| E
+    J -->|否| K["批次验证和 reviewer"]
+```
+
 ## 包含的 skill
 
 | Skill | 职责 |
